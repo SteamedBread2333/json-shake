@@ -116,6 +116,33 @@ set GOARCH=amd64
 go build -o json-shake main.go
 ```
 
+## Docker Usage
+
+You can run the tool directly from GitHub Container Registry (GHCR) without installing Go:
+
+```bash
+# Basic usage
+docker run --rm \
+  -v $(pwd):/data \
+  -v $(pwd)/downloads:/root/Downloads \
+  ghcr.io/<your-username>/json-shake:main \
+  /data/data.json
+```
+
+**Explanation of flags:**
+- `-v $(pwd):/data`: Mounts your current directory to `/data` in the container so the tool can read your JSON file.
+- `-v $(pwd)/downloads:/root/Downloads`: Mounts a local `downloads` folder to the container's output directory so you can access the downloaded images.
+- `ghcr.io/<your-username>/json-shake:main`: The image address (replace `<your-username>` with your GitHub handle).
+
+**With options:**
+```bash
+docker run --rm \
+  -v $(pwd):/data \
+  -v $(pwd)/downloads:/root/Downloads \
+  ghcr.io/<your-username>/json-shake:main \
+  -limit 1 /data/data.json
+```
+
 ## License
 
 MIT License
